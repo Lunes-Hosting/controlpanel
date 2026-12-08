@@ -52,19 +52,19 @@ async def ping(ctx): # a slash command will be created with the name "ping"
 
 
 @bot.command(description="Close a linked web ticket and delete this channel.")
+@discord.default_permissions(administrator=True)
 async def closewebticket(ctx):
     if not ctx.guild or ctx.guild.id != int(DISCORD_GUILD_ID):
         await ctx.respond("This command can only be used inside the Lunes guild.", ephemeral=True)
         return
 
     member = ctx.author
-    if isinstance(member, discord.Member):
-        role_ids = [role.id for role in member.roles]
-        if 1364999900135165993 not in role_ids:
-            await ctx.respond("You do not have permission to use this command.", ephemeral=True)
-            return
-    else:
-        await ctx.respond("Unable to determine your roles.", ephemeral=True)
+    if not isinstance(member, discord.Member):
+        await ctx.respond("Unable to determine your permissions.", ephemeral=True)
+        return
+
+    if not member.guild_permissions.administrator:
+        await ctx.respond("You do not have permission to use this command.", ephemeral=True)
         return
 
     channel = ctx.channel
