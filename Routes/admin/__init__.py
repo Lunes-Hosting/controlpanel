@@ -13,7 +13,6 @@ Modules:
 - nodes.py: Node management routes
 - dashboard.py: Admin dashboard routes
 - activity_logs.py: Activity logs management routes
-- announcements.py: Announcement management routes
 
 Access Control:
 -------------
@@ -33,6 +32,5 @@ from Routes.admin.tickets import *
 from Routes.admin.nodes import *
 from Routes.admin.activity_logs import *
 from Routes.admin.stats import *
-from Routes.admin.announcements import *
 
 # All routes are registered to the admin blueprint in their respective modules
