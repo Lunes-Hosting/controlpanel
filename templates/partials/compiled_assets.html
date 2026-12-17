@@ -1,3 +1,5 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ (asset_bundle|default('legacy-ui.css'))) }}">
 <link rel="preload" href="{{ url_for('static', filename='fonts/lunes-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static', filename='fonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
+{# Every page includes this file, which is what puts the announcement popup on all of them. #}
+{% include 'partials/announcement_popup.html' %}

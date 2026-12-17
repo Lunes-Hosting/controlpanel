@@ -14,6 +14,7 @@
                 {'label': 'Users', 'href': url_for('admin.users'), 'match': 'admin.users'},
                 {'label': 'Servers', 'href': url_for('admin.admin_servers'), 'match': 'admin.admin_server'},
                 {'label': 'Tickets', 'href': url_for('admin.admin_tickets_index'), 'match': 'admin.admin_tickets'},
+                {'label': 'Announcements', 'href': url_for('admin.admin_announcements') if is_admin else url_for('announcements.announcements_index'), 'match': 'admin.admin_announcements'},
                 {'label': 'Logs', 'href': url_for('admin.activity_logs'), 'match': 'admin.activity_logs'},
                 {'label': 'Stats', 'href': url_for('admin.admin_stats'), 'match': 'admin.admin_stats'},
                 {'label': 'Nodes', 'href': url_for('admin.nodes'), 'match': 'admin.nodes'}
