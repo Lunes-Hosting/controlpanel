@@ -1,4 +1,0 @@
-{# A UTC time that announcements.js rewrites in the viewer's own time zone. #}
-{% macro local_time(value) -%}
-<time datetime="{{ value.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-local-time>{{ value.strftime('%b %d, %Y, %H:%M') }} UTC</time>
-{%- endmacro %}

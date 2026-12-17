@@ -32,7 +32,6 @@ from Routes.Servers import *
 from Routes.Store import *
 from Routes.admin import admin
 from Routes.Tickets import *
-from Routes.Announcements import announcements
 from flask_session import Session
 from multiprocessing import Process
 from discord_bot.bot import bot, run_bot
@@ -139,8 +138,7 @@ if not DEBUG_FRONTEND_MODE:
         (user, "60 per hour"),
         (servers, "30 per hour"),
         (tickets, "60 per hour"),
-        (store, "60 per hour"),
-        (announcements, "300 per hour")
+        (store, "60 per hour")
     ]:
         limiter.limit(limit, key_func=rate_limit_key, methods=['POST'],
                       exempt_when=lambda: request.endpoint == 'store.stripe_webhook')(blueprint)
@@ -152,8 +150,7 @@ else:
         (user, "20 per hour"),
         (servers, "15 per hour"),
         (tickets, "15 per hour"),
-        (store, "10 per hour"),
-        (announcements, "300 per hour")
+        (store, "10 per hour")
     ]:
         app.register_blueprint(blueprint, 
                             url_prefix=f"/{blueprint.name}" if blueprint.name != "user" else None)

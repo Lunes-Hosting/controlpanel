@@ -8,24 +8,12 @@
                     <p class="mt-1 text-xs font-medium tracking-wide text-slate-300">Control Panel</p>
                 </div>
             </a>
-            {% set announcement_feed = announcement_state() if announcement_state is defined else none %}
-            <div class="flex items-center gap-2">
-                {% if announcement_feed is not none %}
-                <a href="{{ url_for('announcements.announcements_index') }}" class="announcement-nav inline-flex items-center gap-2 rounded-sm border border-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:border-blue-400/50 hover:bg-white/5"{% if request.endpoint == 'announcements.announcements_index' %} aria-current="page"{% endif %}>
-                    <span class="announcement-icon" aria-hidden="true"></span>
-                    <span class="top-nav__label">Announcements</span>
-                    {% if announcement_feed.missed %}
-                    <span class="announcement-nav__badge">{{ announcement_feed.missed }}<span class="announcement-nav__badge-text"> missed</span></span>
-                    {% endif %}
-                </a>
-                {% endif %}
-                {% if is_admin %}
-                <a href="{{ url_for('admin.admin_index') }}" class="inline-flex items-center gap-2 rounded-sm border border-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:border-blue-400/50 hover:bg-white/5">
-                    <i class="fa-solid fa-shield-cat" aria-hidden="true"></i>
-                    <span class="top-nav__label">Admin Panel</span>
-                </a>
-                {% endif %}
-            </div>
+            {% if is_admin %}
+            <a href="{{ url_for('admin.admin_index') }}" class="inline-flex items-center gap-2 rounded-sm border border-white/10 px-3 py-2 text-sm font-semibold text-white transition-colors hover:border-blue-400/50 hover:bg-white/5">
+                <i class="fa-solid fa-shield-cat" aria-hidden="true"></i>
+                Admin Panel
+            </a>
+            {% endif %}
         </div>
     </div>
 </nav>
