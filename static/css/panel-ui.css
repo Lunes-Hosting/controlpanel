@@ -81,15 +81,18 @@ body.panel-body {
 .panel-nav__shell {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0.6rem 1.5rem;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
+    gap: 0.6rem 1.5rem;
+    min-height: 72px;
 }
 
 .panel-nav__brand {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 0.85rem;
     text-decoration: none;
@@ -98,7 +101,8 @@ body.panel-body {
 
 .panel-nav__links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     align-items: center;
 }
 
