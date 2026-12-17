@@ -1,0 +1,39 @@
+{# Included by compiled_assets.html, so the popup reaches every page a signed-in user opens. #}
+{% set announcement_feed = announcement_state() if announcement_state is defined else none %}
+{% if announcement_feed is not none %}
+{% from 'partials/announcement_macros.html' import local_time %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/announcements.css') }}">
+<script defer src="{{ url_for('static', filename='js/announcements.js') }}" data-read-url="{{ url_for('announcements.mark_read') }}" data-account="{{ session['account_id'] }}"></script>
+{% if announcement_feed.active %}
+<template id="announcement-popups">
+    <dialog class="announcement-dialog">
+        <header class="announcement-dialog__header">
+            <img class="announcement-dialog__logo" src="{{ url_for('static', filename='images/Lunes.svg') }}" alt="" width="40" height="40">
+            <div>
+                <p class="announcement-dialog__eyebrow">Announcement</p>
+                <p class="announcement-dialog__from">From Lunes Hosting</p>
+            </div>
+            <div class="announcement-dialog__tools">
+                <p class="announcement-dialog__count" data-announcement-count hidden></p>
+                <button type="button" class="announcement-dialog__close" data-announcement-close aria-label="Close announcement">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+        <div class="announcement-dialog__body" tabindex="0" role="region" aria-label="Announcement text">
+            {% for item in announcement_feed.active %}
+            <article class="announcement-dialog__item" data-announcement="{{ item.id }}" data-ms-left="{{ item.ms_left }}" hidden>
+                <h2 class="announcement-dialog__title" id="announcement-title-{{ item.id }}" tabindex="-1">{{ item.title }}</h2>
+                <p class="announcement-dialog__date">Posted {{ local_time(item.created_at) }}</p>
+                <div class="announcement-text">{{ item.message|urlize(target='_blank', rel='noopener noreferrer') }}</div>
+            </article>
+            {% endfor %}
+        </div>
+        <footer class="announcement-dialog__footer">
+            <p class="announcement-dialog__hint">You can read this again under Announcements.</p>
+            <button type="button" class="announcement-dialog__confirm" data-announcement-close>Got it</button>
+        </footer>
+    </dialog>
+</template>
+{% endif %}
+{% endif %}
