@@ -40,7 +40,7 @@
                 const container = document.getElementById('flash-container');
                 if (container) {
                     // Auto-dismiss after 6 seconds
-                    setTimeout(() => {
+                    const dismissLater = () => setTimeout(() => {
                         if (container) {
                             container.style.opacity = '0';
                             container.style.transform = 'translate(-50%, -20px)';
@@ -48,6 +48,12 @@
                             setTimeout(() => container.remove(), 500);
                         }
                     }, 6000);
+                    // An announcement popup covers these messages; count from when it is closed.
+                    if (document.querySelector('dialog.announcement-dialog')) {
+                        document.addEventListener('announcements:closed', dismissLater, {once: true});
+                    } else {
+                        dismissLater();
+                    }
                 }
             });
         </script>
